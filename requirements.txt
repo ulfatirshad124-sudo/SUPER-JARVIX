@@ -1,1 +1,1 @@
-pyinstaller
+python -m pip install -r JarvixLauncher/requirements.txt
