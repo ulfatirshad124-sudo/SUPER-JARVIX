@@ -1,5 +1,5 @@
 
-name: Build SUPER-JARVIX Windows EXE
+name: SUPER-JARVIX FINAL BUILD
 
 on:
   workflow_dispatch:
