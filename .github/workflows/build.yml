@@ -23,34 +23,12 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          python -m pip install -r JarvixLauncher/requirements.txt
           python -m pip install pyinstaller
 
-          if (Test-Path "requirements.txt") {
-            python -m pip install -r requirements.txt
-          } else {
-            Write-Host "requirements.txt not found. Skipping."
-          }
-        shell: pwsh
-
-      - name: Check project files
+      - name: Build SUPER-JARVIX
         run: |
-          if (!(Test-Path "main.py")) {
-            Write-Error "main.py not found in repository root!"
-            exit 1
-          }
-
-          if (!(Test-Path "regfiles")) {
-            Write-Host "Warning: regfiles folder not found."
-          }
-        shell: pwsh
-
-      - name: Build EXE
-        run: |
-          if (Test-Path "regfiles") {
-            pyinstaller --noconfirm --clean --onefile --windowed --name SUPER-JARVIX --add-data "regfiles;regfiles" main.py
-          } else {
-            pyinstaller --noconfirm --clean --onefile --windowed --name SUPER-JARVIX main.py
-          }
+          pyinstaller --noconfirm --clean --onefile --windowed --name SUPER-JARVIX --add-data "JarvixLauncher/regfiles;regfiles" JarvixLauncher/main.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
