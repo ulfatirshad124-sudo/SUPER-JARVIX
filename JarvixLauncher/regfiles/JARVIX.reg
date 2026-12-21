@@ -1,0 +1,26 @@
+Windows Registry Editor Version 5.00
+
+; Conservative, current-user Windows responsiveness and Explorer tweaks.
+; Before importing, export the affected keys from Registry Editor for backup.
+; Double-click this file to apply, then sign out and back in (or restart Windows).
+; These settings do not disable Windows security, updates, or system services.
+
+; Shorter delay before menus appear (milliseconds).
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"MenuShowDelay"="100"
+
+; Reduce window animation and transparency effects.
+[HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics]
+"MinAnimate"="0"
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize]
+"EnableTransparency"=dword:00000000
+
+; Start apps without the extra post-sign-in startup delay.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Serialize]
+"StartupDelayInMSec"=dword:00000000
+
+; Show file extensions and reduce taskbar animations.
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"HideFileExt"=dword:00000000
+"TaskbarAnimations"=dword:00000000
