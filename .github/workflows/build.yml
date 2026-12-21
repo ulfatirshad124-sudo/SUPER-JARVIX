@@ -1,4 +1,5 @@
-name: Build Windows EXE
+
+name: Build SUPER-JARVIX Windows EXE
 
 on:
   workflow_dispatch:
@@ -9,6 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,15 +23,38 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install pyinstaller
+
+          if (Test-Path "requirements.txt") {
+            python -m pip install -r requirements.txt
+          } else {
+            Write-Host "requirements.txt not found. Skipping."
+          }
+        shell: pwsh
+
+      - name: Check project files
+        run: |
+          if (!(Test-Path "main.py")) {
+            Write-Error "main.py not found in repository root!"
+            exit 1
+          }
+
+          if (!(Test-Path "regfiles")) {
+            Write-Host "Warning: regfiles folder not found."
+          }
+        shell: pwsh
 
       - name: Build EXE
         run: |
-          pyinstaller --noconfirm --clean --onefile --windowed --name JARVIX --add-data "regfiles;regfiles" main.py
+          if (Test-Path "regfiles") {
+            pyinstaller --noconfirm --clean --onefile --windowed --name SUPER-JARVIX --add-data "regfiles;regfiles" main.py
+          } else {
+            pyinstaller --noconfirm --clean --onefile --windowed --name SUPER-JARVIX main.py
+          }
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: JARVIX-Windows-EXE
-          path: dist/JARVIX.exe
+          name: SUPER-JARVIX-Windows-EXE
+          path: dist/SUPER-JARVIX.exe
           if-no-files-found: error
